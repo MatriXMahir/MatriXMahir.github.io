@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md. Muhaimenul Islam | IT Professional</title>
+  <meta name="description"
+    content="Portfolio of Md. Muhaimenul Islam, a Computer Science and Engineering student at AIUB working in web development, machine learning and data science.">
+  <meta property="og:title" content="Md. Muhaimenul Islam | IT Professional">
+  <meta property="og:description"
+    content="CSE student at AIUB. Web development, machine learning, data science. Accepted paper at ICCIT 2026.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>💻</text></svg>">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --line: #22305a;
+      --text: #e6ecff;
+      --mute: #9aa7cc;
+      --acc: #4cc9f0;
+      --acc2: #7ee787;
+      --r: 14px
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f8fc;
+      --card: #fff;
+      --line: #d9e0ef;
+      --text: #12182b;
+      --mute: #53607f;
+      --acc: #0b6bcb;
+      --acc2: #1a7f37
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif
+    }
+
+    a {
+      color: var(--acc);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    section {
+      padding: 72px 0
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 28px
+    }
+
+    h2::before {
+      content: "// ";
+      color: var(--acc);
+      font-family: ui-monospace, Menlo, Consolas, monospace
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .logo span {
+      color: var(--acc)
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+      align-items: center
+    }
+
+    .links a {
+      color: var(--mute);
+      font-size: .92rem
+    }
+
+    .links a:hover {
+      color: var(--text);
+      text-decoration: none
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    .icon {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 9px
+    }
+
+    #menu {
+      display: none
+    }
+
+    .hero {
+      padding: 80px 0 60px
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: center
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--acc2);
+      color: var(--acc2);
+      border-radius: 99px;
+      padding: 3px 14px;
+      font-size: .82rem;
+      margin-bottom: 18px
+    }
+
+    .badge::before {
+      content: "●";
+      margin-right: 8px;
+      font-size: .7rem
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 10px
+    }
+
+    .role {
+      font-size: 1.25rem;
+      color: var(--acc);
+      min-height: 1.9em
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--acc);
+      vertical-align: -3px;
+      margin-left: 2px;
+      animation: blink 1s steps(2) infinite
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0
+      }
+    }
+
+    .lead {
+      color: var(--mute);
+      margin: 16px 0 26px;
+      max-width: 540px
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--acc);
+      font-weight: 600
+    }
+
+    .btn.p {
+      background: var(--acc);
+      color: #04101c
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-2px)
+    }
+
+    .btn {
+      transition: transform .15s
+    }
+
+    .pic {
+      justify-self: center;
+      width: min(300px, 70vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px var(--line), 0 0 60px color-mix(in srgb, var(--acc) 35%, transparent)
+    }
+
+    .pic img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 44px
+    }
+
+    .stat,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r)
+    }
+
+    .stat {
+      padding: 16px;
+      text-align: center
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--acc)
+    }
+
+    .stat span {
+      color: var(--mute);
+      font-size: .85rem
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 30px
+    }
+
+    .about p {
+      color: var(--mute);
+      margin-bottom: 14px
+    }
+
+    .term {
+      background: #060a16;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 18px;
+      font-size: .88rem;
+      color: #c9d6ff;
+      line-height: 1.8;
+      align-self: start
+    }
+
+    .term i {
+      color: var(--acc2);
+      font-style: normal
+    }
+
+    .term em {
+      color: #ffb86c;
+      font-style: normal
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      padding: 22px
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--acc) 8%, transparent);
+      border-radius: 8px;
+      padding: 3px 11px;
+      font-size: .84rem
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px
+    }
+
+    .proj {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .2s, border-color .2s
+    }
+
+    .proj:hover,
+    .skills .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--acc)
+    }
+
+    .proj ul,
+    .paper ul {
+      padding-left: 18px;
+      color: var(--mute);
+      font-size: .93rem
+    }
+
+    .proj li,
+    .paper li {
+      margin-bottom: 6px
+    }
+
+    .proj .foot {
+      margin-top: auto;
+      padding-top: 6px
+    }
+
+    .tag {
+      color: var(--acc2);
+      font-size: .8rem
+    }
+
+    .paper {
+      border-left: 4px solid var(--acc)
+    }
+
+    .paper .meta {
+      color: var(--mute);
+      font-size: .9rem;
+      margin: 6px 0 12px
+    }
+
+    .nums {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0 4px
+    }
+
+    .nums div {
+      background: color-mix(in srgb, var(--acc) 10%, transparent);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: .88rem
+    }
+
+    .nums b {
+      color: var(--acc);
+      font-size: 1.15rem;
+      display: block
+    }
+
+    .gh {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .timeline {
+      border-left: 2px solid var(--line);
+      margin-left: 6px
+    }
+
+    .tl {
+      position: relative;
+      padding: 0 0 26px 24px
+    }
+
+    .tl::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--acc)
+    }
+
+    .tl small {
+      color: var(--mute)
+    }
+
+    .tl h3 {
+      font-size: 1.02rem
+    }
+
+    form {
+      display: grid;
+      gap: 12px
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font: inherit
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--acc);
+      border-color: transparent
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px
+    }
+
+    .contact p {
+      color: var(--mute);
+      margin-bottom: 12px
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--mute);
+      font-size: .88rem
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .6s, transform .6s
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(max-width:780px) {
+
+      .hero .wrap,
+      .about,
+      .contact {
+        grid-template-columns: 1fr
+      }
+
+      .pic {
+        order: -1;
+        width: 200px
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      #menu {
+        display: inline-block
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 20px
+      }
+
+      .links.open {
+        display: flex
+      }
+
+      .links a {
+        padding: 10px 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .rv {
+        opacity: 1;
+        transform: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo mono" href="#top">&lt;<span>Mahir</span> /&gt;</a>
+      <div class="links" id="links">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        <button class="icon" id="theme" aria-label="Toggle light and dark theme">◐</button>
+      </div>
+      <button class="icon" id="menu" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="badge mono">Open to work</span>
+        <h1>Hi, I'm Md. Muhaimenul Islam</h1>
+        <div class="role mono"><span id="typed"></span><span class="cursor"></span></div>
+        <p class="lead">CSE student at AIUB who builds web applications and explores machine learning and data science.
+          Co-author of a forecasting paper accepted at ICCIT 2026.</p>
+        <div class="btns">
+          <a class="btn p" href="#projects">View projects</a>
+          <a class="btn" href="https://github.com/MatriXMahir" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <div class="pic"><img src="photo.webp" alt="Portrait of Md. Muhaimenul Islam" width="360" height="360"></div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>3.73</b><span>CGPA (CSE, AIUB)</span></div>
+        <div class="stat"><b>5</b><span>GitHub repositories</span></div>
+        <div class="stat"><b>45</b><span>contributions this year</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap rv">
+      <h2>About me</h2>
+      <div class="about">
+        <div>
+          <p>I'm a Computer Science and Engineering student at American International University-Bangladesh (AIUB)
+            looking for an IT role where I can build useful software and keep learning.</p>
+          <p>I work with C, C++, Python, JavaScript and PHP, and I've built a full multi-role web application with a
+            focus on secure coding. My interests are machine learning, data mining, data warehousing and data science.
+          </p>
+          </p>
+        </div>
+        <div class="term mono">
+          <i>mahir@portfolio</i>:~$ whoami<br>Md. Muhaimenul Islam<br>
+          <i>mahir@portfolio</i>:~$ cat interests.txt<br><em>ML · Data Mining · Data Science<br>Data Warehousing · Web
+            Dev</em><br>
+          <i>mahir@portfolio</i>:~$ status<br>Open to work ✔
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap rv">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="chips"><span class="chip">C</span><span class="chip">C++</span><span
+              class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span
+              class="chip">SQL</span></div>
+        </div>
+        <div class="card">
+          <h3>Web</h3>
+          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span
+              class="chip">jQuery</span><span class="chip">AJAX / JSON</span></div>
+        </div>
+        <div class="card">
+          <h3>Data &amp; ML</h3>
+          <div class="chips"><span class="chip">Machine Learning</span><span class="chip">Data Mining</span><span
+              class="chip">Data Science</span><span class="chip">Time-series forecasting</span><span
+              class="chip">XGBoost</span><span class="chip">ARIMA</span></div>
+        </div>
+        <div class="card">
+          <h3>Databases</h3>
+          <div class="chips"><span class="chip">MySQL</span><span class="chip">DBMS</span><span
+              class="chip">XAMPP</span></div>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS
+              Code</span><span class="chip">Linux</span><span class="chip">OpenGL</span></div>
+        </div>
+        <div class="card">
+          <h3>Core concepts</h3>
+          <div class="chips"><span class="chip">OOP</span><span class="chip">Operating Systems</span><span
+              class="chip">MVC</span><span class="chip">Web security</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap rv">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="card proj">
+          <span class="tag mono">Team of 4 · Summer 2025–26</span>
+          <h3>Resell Market Management System</h3>
+          <div class="chips"><span class="chip">PHP (MVC)</span><span class="chip">MySQL</span><span
+              class="chip">jQuery</span><span class="chip">AJAX</span></div>
+          <ul>
+            <li>Resell marketplace with four roles (admin, buyer, seller, delivery man), each with its own dashboard,
+              CRUD and search.</li>
+            <li>I built the buyer module: orders, payment, reviews and autocomplete product search over AJAX/JSON.</li>
+            <li>Security: prepared statements, password hashing, CSRF tokens, XSS escaping, session regeneration,
+              15-minute idle timeout.</li>
+          </ul>
+          <div class="foot"><a href="https://github.com/MatriXMahir/summer-25-26-resell-market-management-system"
+              target="_blank" rel="noopener">View on GitHub →</a></div>
+        </article>
+        <article class="card proj">
+          <span class="tag mono">Computer graphics</span>
+          <h3>City Scene Animation</h3>
+          <div class="chips"><span class="chip">C++</span><span class="chip">OpenGL</span><span class="chip">GLUT</span>
+          </div>
+          <ul>
+            <li>2D animated city with day and night modes, switched from the keyboard (D / N).</li>
+            <li>Moving sun, moon and clouds, plus cars, a bus and a cargo truck with rotating wheels and night lights,
+              driven by timer functions.</li>
+          </ul>
+          <div class="foot"><a href="https://github.com/MatriXMahir/CityAnimation" target="_blank" rel="noopener">View
+              on GitHub →</a></div>
+        </article>
+        <article class="card proj">
+          <span class="tag mono">Coursework</span>
+          <h3>Web Lab Work &amp; Portfolio</h3>
+          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span
+              class="chip">JavaScript</span></div>
+          <ul>
+            <li>Lab exercises and an earlier portfolio site from my web technologies course.</li>
+          </ul>
+          <div class="foot"><a href="https://github.com/MatriXMahir/wbt-summer-2025-2026" target="_blank"
+              rel="noopener">View on GitHub →</a></div>
+        </article>
+      </div>
+      <div class="gh card" style="margin-top:18px">
+        <div><b>More on GitHub</b><br><span style="color:var(--mute)">5 public repositories · 45 contributions this
+            year</span></div>
+        <a class="btn" href="https://github.com/MatriXMahir" target="_blank" rel="noopener">github.com/MatriXMahir</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap rv">
+      <h2>Research</h2>
+      <div class="card paper">
+        <span class="tag mono">Accepted · ICCIT 2026</span>
+        <h3 style="font-size:1.2rem;margin-top:6px">Residual-Target Gradient Boosting for Multi-Horizon Hourly Air
+          Quality Index Forecasting Across 27 Bangladeshi Cities</h3>
+        <p class="meta">Md. Muhaimenul Islam, Sanjida Tasnim Mithila, Marufur Rahman Reshat, Ahana Alamgir, Md. Abdullah
+          All Mahmud<br>29th International Conference on Computer and Information Technology (ICCIT), Cox's Bazar,
+          Bangladesh, 18–20 December 2026</p>
+        <ul>
+          <li>Forecasts hourly AQI as the change from the current value, using XGBoost on 787,296 hourly records from 27
+            cities.</li>
+          <li>Beats the persistence baseline in all 27 cities through +12 h, and outperforms ARIMA, linear
+            autoregression and Ridge regression on identical data splits.</li>
+        </ul>
+        <div class="nums">
+          <div><b>44.1%</b>skill at +1 h</div>
+          <div><b>53.8%</b>skill at +3 h</div>
+          <div><b>1.20 → 0.66</b>MAE at +1 h</div>
+          <div><b>27 / 27</b>cities improved</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap rv">
+      <h2>Education &amp; Certifications</h2>
+      <div class="timeline">
+        <div class="tl">
+          <h3>B.Sc. in Computer Science and Engineering</h3><small>American International University-Bangladesh (AIUB) ·
+            CGPA 3.73</small>
+        </div>
+        <div class="tl">
+          <h3>Higher Secondary Certificate (Science), 2022</h3><small>Dhaka City College · 5.00 / 5.00</small>
+        </div>
+        <div class="tl">
+          <h3>Secondary School Certificate (Science), 2020</h3><small>Faizur Rahman Ideal Institute · 5.00 /
+            5.00</small>
+        </div>
+        <div class="tl">
+          <h3>English Speaking Course</h3><small>Mentors · 2024</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap rv">
+      <h2>Get in touch</h2>
+      <div class="contact">
+        <div>
+          <p>Send me a message and I'll reply as soon as I can.</p>
+          <p>☎️ +8801313985511</p>
+          <p>✉ <a href="mailto:mahir90000@gmail.com">mahir90000@gmail.com</a></p>
+          <p>⌨ <a href="https://github.com/MatriXMahir" target="_blank" rel="noopener">github.com/MatriXMahir</a></p>
+          <p>📍 Dhaka, Bangladesh</p>
+        </div>
+        <form id="form">
+          <input id="n" placeholder="Your name" required>
+          <input id="e" type="email" placeholder="Your email" required>
+          <textarea id="m" rows="5" placeholder="Your message" required></textarea>
+          <button class="btn p" type="submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© <span id="yr"></span> Md. Muhaimenul Islam · Built with HTML, CSS and JavaScript</div>
+  </footer>
+
+  <script>
+    // typing effect
+    var roles = ["IT Professional", "Web Developer", "Machine Learning Enthusiast", "Data Science Learner"], ri = 0, ci = 0, del = false, t = document.getElementById("typed");
+    function tick() {
+      var w = roles[ri]; t.textContent = w.slice(0, ci);
+      if (!del && ci < w.length) { ci++; setTimeout(tick, 85) }
+      else if (!del) { del = true; setTimeout(tick, 1400) }
+      else if (ci > 0) { ci--; setTimeout(tick, 40) }
+      else { del = false; ri = (ri + 1) % roles.length; setTimeout(tick, 300) }
+    }
+    tick();
+    // theme (remembered when storage is available)
+    var root = document.documentElement;
+    try { var s = localStorage.getItem("theme"); if (s) root.dataset.theme = s } catch (e) { }
+    document.getElementById("theme").onclick = function () {
+      var n = root.dataset.theme === "light" ? "dark" : "light"; root.dataset.theme = n; try { localStorage.setItem("theme", n) } catch (e) { }
+    };
+    // mobile menu
+    var links = document.getElementById("links");
+    document.getElementById("menu").onclick = function () { links.classList.toggle("open") };
+    links.addEventListener("click", function (e) { if (e.target.tagName === "A") links.classList.remove("open") });
+    // reveal on scroll
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target) } }) }, { threshold: .12 });
+    document.querySelectorAll(".rv").forEach(function (el) { io.observe(el) });
+    // contact form opens the visitor's email app (works on any static host)
+    document.getElementById("form").onsubmit = function (ev) {
+      ev.preventDefault();
+      var n = document.getElementById("n").value, e = document.getElementById("e").value, m = document.getElementById("m").value;
+      location.href = "mailto:mahir90000@gmail.com?subject=" + encodeURIComponent("Portfolio message from " + n) + "&body=" + encodeURIComponent(m + "\n\nFrom: " + n + " (" + e + ")")
+    };
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
